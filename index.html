@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Better Way 改善雷達</title>
-<meta name="claude:search" content="製造現場主管使用的改善雷達工具。用等、找、走、搬、重、錯、卡、煩八個訊號掃描現場，記下改善機會，以 3Q 篩選，並完成課後 Challenge #1 一頁紀錄。附班組長與主任的範例和小練習。藍底黃色的圓形雷達介面，類似 Kaizen 或浪費觀察表。">
+<meta name="claude:search" content="製造現場主管使用的改善雷達工具。用等、找、走、搬、重、錯、卡、煩八個訊號掃描現場，記下改善機會，以 3Q 篩選，再用當責四問完成課後挑戰 #1 的一頁紀錄。附班組長與主任的範例和小練習。藍底黃色的圓形雷達介面，類似 Kaizen 或浪費觀察表。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
 <style>
@@ -24,7 +24,7 @@ button,.btn{min-height:44px;border:2px solid var(--ink);background:transparent;b
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) [aria-pressed=true]{background:#fff;color:var(--night);border-color:#fff}}
 header{background:var(--field);color:#fff}
 header .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:10px}
-header b{font-size:18px;font-weight:900}
+header b{font-size:18px;font-weight:900}.brand{line-height:1.3}.brand span{display:block;font-size:15px;font-weight:700;color:var(--tape)}
 nav{display:flex;gap:2px}nav a{color:#fff;text-decoration:none;padding:9px 12px;border-radius:8px;font-weight:700;white-space:nowrap}
 nav a[aria-current]{background:#fff;color:var(--night)}
 .role{margin-left:auto;display:flex;align-items:center;gap:6px}.role button{border-color:#fff8;color:#fff;background:none}.role button[aria-pressed=true]{background:var(--tape)!important;color:var(--night)!important;border-color:var(--tape)!important}
@@ -41,8 +41,8 @@ nav a[aria-current]{background:#fff;color:var(--night)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .gap>*+*{margin-top:14px}
 .band{padding-block:clamp(30px,4vw,56px)}.tint{background:var(--tint)}
-.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:5fr 7fr 5fr 5fr 3fr;gap:4px}
-.steps li{border-top:10px solid var(--field);padding:12px 12px 0 0}.steps li:last-child{border-color:var(--tape)}.steps b{display:block;font-size:22px;font-weight:900}
+.steps{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.steps li{border-top:10px solid var(--field);padding:12px 12px 0 0}.steps li:last-child{border-color:var(--tape)}.steps b{display:block;font-size:22px;font-weight:900}.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 22px;margin-top:20px}.four b{display:block;font-size:clamp(40px,5vw,60px);line-height:1.1;font-weight:900;color:var(--tape)}.four h3{font-size:20px}.fill{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px clamp(22px,3.4vw,52px);margin-top:18px}.said{margin-top:5px;padding:10px 12px;border-left:0;background:var(--bg);border-radius:8px;white-space:pre-wrap;min-height:84px}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.4vw,52px);align-items:start;margin-top:22px}
 label,.lab{display:block;font-weight:700}
 input[type=text],textarea,select{width:100%;margin-top:5px;min-height:46px;padding:10px 12px;border:1.5px solid var(--mute);border-radius:8px;background:var(--bg);font-size:16px}
@@ -72,16 +72,16 @@ dialog{border:0;border-radius:16px;padding:24px;width:min(680px,94vw);max-height
 .ab{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ab button{min-height:150px;font-size:clamp(24px,6vw,36px);flex-direction:column}.ab svg{width:64px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--night);color:#fff;border:1px solid #fff5;border-radius:10px;padding:8px 10px 8px 18px;display:flex;align-items:center;gap:12px;z-index:9;width:max-content;max-width:94vw}#toast[hidden]{display:none}#toast button{color:var(--tape);border-color:var(--tape)}
 footer{background:var(--night);color:#fff;padding-block:30px}footer button{color:#fff;border-color:#fff8}footer .row{margin-top:12px}
-@media(max-width:860px){.scope,.two{grid-template-columns:minmax(0,1fr)}.scope svg{max-width:430px}.asks{grid-template-columns:1fr 1fr}.tasks{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr}}
-@media(max-width:600px){header .in{gap:6px}.role{margin:0 0 0 auto}.role span{display:none}nav{order:3;width:100%}nav a{flex:1;text-align:center;padding-inline:2px;font-size:15px}.steps{grid-template-columns:1fr;gap:12px}.steps li{border-top:0;border-left:10px solid var(--field);padding:0 0 0 14px}.tasks,.done,.cmp{grid-template-columns:1fr}.cmp>div:first-child{border-radius:10px 10px 0 0}.cmp>div:last-child{border-radius:0 0 10px 10px}.q{grid-template-columns:1fr}.eg{grid-template-columns:1fr}th,td{display:block;width:auto;border:0;padding:3px 0}th{border-top:1px solid var(--line);padding-top:12px}.role button{padding-inline:10px}}
+@media(max-width:860px){.scope,.two{grid-template-columns:minmax(0,1fr)}.scope svg{max-width:430px}.asks,.four{grid-template-columns:1fr 1fr}.tasks{grid-template-columns:1fr 1fr}.more{grid-template-columns:1fr}}
+@media(max-width:600px){header .in{gap:6px}.role{margin:0 0 0 auto}.role span{display:none}nav{order:3;width:100%}nav a{flex:1;text-align:center;padding-inline:2px;font-size:15px}.steps{grid-template-columns:1fr;gap:12px}.steps li{border-top:0;border-left:10px solid var(--field);padding:0 0 0 14px}.tasks,.done,.cmp,.fill{grid-template-columns:1fr}.cmp>div:first-child{border-radius:10px 10px 0 0}.cmp>div:last-child{border-radius:0 0 10px 10px}.q{grid-template-columns:1fr}.eg{grid-template-columns:1fr}th,td{display:block;width:auto;border:0;padding:3px 0}th{border-top:1px solid var(--line);padding-top:12px}.role button{padding-inline:10px}}
 </style>
 </head>
 <body>
-<header><div class="in"><b>Better Way 改善雷達</b>
+<header><div class="in"><div class="brand"><span>The Better Way Module 1</span><b>Better Way 改善雷達</b></div>
 <nav aria-label="主要頁面"><a href="#radar">雷達</a><a href="#log">記錄機會</a><a href="#challenge">課後挑戰</a><a href="#examples">範例</a></nav>
 <div class="role" role="group" aria-label="我的角色"><span>我是</span><button id="role-L" data-a="role" data-v="L">班組長</button><button id="role-S" data-a="role" data-v="S">主任</button></div></div></header>
 <main id="app"></main>
-<footer><div class="in"><p><b>必要的安全檢查、品質確認及製程管制，不是浪費。</b>涉及鉛、硫酸、設備安全、製程參數、品質檢驗或防護設備的事項，不得自行試驗，請先依公司程序取得核准。</p>
+<footer><div class="in"><p><b>必要的安全檢查、品質確認及製程管制，不是浪費。</b>涉及鉛、硫酸、設備安全、製程參數、品質檢驗或防護設備的事項，不得自行試驗，請先依公司程序取得核准。高風險問題先依異常通報處理，不能用 3Q 取代安全程序。</p>
 <p style="margin-top:10px">紀錄只存在這台裝置的瀏覽器，別人看不到，清除瀏覽資料後也會消失。請勿填寫同仁姓名、工號或公司機密。</p>
 <div class="row"><button id="b-backup" data-a="backup">備份或換裝置</button><button id="b-reset" data-a="reset">清空我的紀錄</button></div></div></footer>
 <dialog id="dlg" aria-label="對話視窗"></dialog>
@@ -91,14 +91,14 @@ footer{background:var(--night);color:#fff;padding-block:30px}footer button{color
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // 每個訊號：字、說明、自問、三人成築現象、班組長看哪裡、主任看哪裡
 const SIG=[
-['等','停下來，等人、等料、等確認','哪裡有人或東西停著沒動？','建築工等待下一個指令',['等物料送到','等確認或等檢驗結果','前一站還沒好，後一站空著'],['班組長在等我決定什麼','跨部門回覆要等多久','人力支援多久才到位']],
-['找','東西或資料不在該在的地方','哪樣東西常常要翻、要問才找得到？','反覆摸索正確的積木',['找工具、找料件','找表單或作業資料','問了別人才知道放哪裡'],['查一筆舊紀錄要翻幾個地方','最新版本的資料在誰手上','班組長常來問我什麼東西在哪']],
-['走','人移動了，工作沒有前進','哪段路一天要來回好幾趟？','桌遊中不一定明顯',['跨區取料、拿標籤','為了問一句話走一趟','工具離使用的位置很遠'],['為了收數字重複走動','班組長離開產線處理什麼','簽核要親自跑幾個地方']],
-['搬','東西移來移去，搬了不只一次','哪樣東西放下後又要再搬？','積木反覆拿起及移動',['先暫放，再二次轉運','為了拿裡面的，先移開外面的','空棧板、料架反覆移位'],['兩班之間要再搬一次的東西','暫存區是誰決定、怎麼用','各線自行暫放的做法差異']],
-['重','同一件事做了兩次以上','同一個數字或同一句話，重複了幾次？','相同指令說了好幾次',['重複填寫、重複輸入','同一件事交代好幾遍','已經點過，又再點一次'],['同一件事在幾個地方回報','各班做了哪些相同的表','哪些報表沒有人在用']],
-['錯','做錯了要重來，或很容易做錯','哪一步最容易看錯、拿錯、放錯？','積木方向、位置不正確',['標示不清、外觀太像','誤操作後重工','靠記憶才不會出錯的步驟'],['各班教法是否一致','同樣的錯是否換班又發生','交代事項常被誤解的地方']],
-['卡','訊息或權限過不去，工作停在這裡','哪件事到了某個人、某一站就停住？','監工無法理解手勢',['交班訊息不完整','前後站的速度接不上','不知道該找誰決定'],['哪些事一定要我點頭','跨部門卡在哪一段','班組長不敢決定的情況']],
-['煩','每天都覺得麻煩，但已經習慣','哪件事大家一提到就嘆氣？','一直失敗、反覆重來',['每天重複的瑣碎整理','同仁最不想輪到的工作','做了很久卻看不出用處的事'],['班組長每週最不想做的行政工作','一再催促才會完成的事','我自己最想省下的 15 分鐘']]];
+['等','停下來，等人、等料、等確認','我們在等什麼？為什麼一定要等？','建築工等待下一個指令',['等物料送到','等確認或等檢驗結果','前一站還沒好，後一站空著'],['班組長在等我決定什麼','跨部門回覆要等多久','人力支援多久才到位']],
+['找','東西或資料不在該在的地方','這個東西為什麼不能一次就找到？','反覆摸索正確的積木',['找工具、找料件','找表單或作業資料','問了別人才知道放哪裡'],['查一筆舊紀錄要翻幾個地方','最新版本的資料在誰手上','班組長常來問我什麼東西在哪']],
+['走','人移動了，工作沒有前進','這段路真的有必要走嗎？','桌遊中不一定明顯',['跨區取料、拿標籤','為了問一句話走一趟','工具離使用的位置很遠'],['為了收數字重複走動','班組長離開產線處理什麼','簽核要親自跑幾個地方']],
+['搬','東西移來移去，搬了不只一次','能不能少搬一次？','積木反覆拿起及移動',['先暫放，再二次轉運','為了拿裡面的，先移開外面的','空棧板、料架反覆移位'],['兩班之間要再搬一次的東西','暫存區是誰決定、怎麼用','各線自行暫放的做法差異']],
+['重','同一件事做了兩次以上','這件事為什麼要做兩次？','相同指令說了好幾次',['重複填寫、重複輸入','同一件事交代好幾遍','已經點過，又再點一次'],['同一件事在幾個地方回報','各班做了哪些相同的表','哪些報表沒有人在用']],
+['錯','做錯了要重來，或很容易做錯','哪個地方最容易讓人犯錯？','積木方向、位置不正確',['標示不清、外觀太像','誤操作後重工','靠記憶才不會出錯的步驟'],['各班教法是否一致','同樣的錯是否換班又發生','交代事項常被誤解的地方']],
+['卡','訊息或權限過不去，工作停在這裡','真正卡在哪裡？','監工無法理解手勢',['交班訊息不完整','前後站的速度接不上','不知道該找誰決定'],['哪些事一定要我點頭','跨部門卡在哪一段','班組長不敢決定的情況']],
+['煩','每天都覺得麻煩，但已經習慣','哪件事最希望變好做？','一直失敗、反覆重來',['每天重複的瑣碎整理','同仁最不想輪到的工作','做了很久卻看不出用處的事'],['班組長每週最不想做的行政工作','一再催促才會完成的事','我自己最想省下的 15 分鐘']]];
 // 範例：場景、抱怨寫法、事實寫法、問法、第一小步
 const EX={L:[
 ['包裝站，換班後第一個棧板','品保動作太慢。','標籤貼好後，要等確認才能出站。這週看到 3 次，每次約 10 分鐘。','這裡是不是常常要等？','先記三天等待的時間點，再和品保討論固定的確認時段。確認本身不省略。'],
@@ -118,16 +118,19 @@ S:[
 ['各班帶新人','新人學不會。','三位班組長教同一步驟的說法不同，一位新人一週內被糾正 5 次。','你教這一步時，第一句會說什麼？','請三位班組長一起照現行 SOP 對一次說法，不更動 SOP。'],
 ['報修後的進度','設備單位都不回。','班組長報修後看不到進度，上週來問我 7 次，我再打電話去問。','報修之後，你最需要知道哪一件事？','和設備單位約一個固定的進度更新時間。'],
 ['每週加班名單','大家都不配合。','每週四逐一問 4 位班組長加班名單，來回約 20 則訊息，雙方都覺得煩。','這件事最煩的是哪一段？','請班組長提出固定的格式和時間，先用兩週。']]};
-const FULL={L:{scene:EX.L[6][0],issue:EX.L[6][2],tags:['卡'],freq:'這週 5 天有 3 天；接班晚開始約 15 分鐘，也常漏掉要注意的事。',who:'作業員',ask:'我指著白板問：「接班時，你最想先知道什麼？」再請對方指給我看。',react:'先說「還好」。我再問哪一格最重要，對方指了「要注意」那一欄。',reply:'我原本想直接說「以後寫清楚一點」，後來先聽完，再說一次我的理解請對方確認。',under:'已確認理解',self:['有傾聽'],peer:'先別急著換表格，確認是沒寫，還是寫了看不懂。',target:'讓接班的人在開工前，不用打電話就知道三件事：發生什麼、做到哪裡、要注意什麼。'},
-S:{scene:EX.S[0][0],issue:EX.S[0][2],tags:['等','卡'],freq:'上週 4 次，最長等 25 分鐘；班組長也說不確定自己能不能決定。',who:'班組長',ask:'「缺人的時候，你當下能決定到哪裡？哪裡會讓你覺得要先問我？」',react:'對方說曾經自己調過人，事後被念，所以現在都先問。',reply:'我先解釋了當時的原因，後來發現自己在辯解，才改問對方希望怎麼做。',under:'已確認理解',self:['有傾聽','否定對方'],peer:'問題可能不是不主動，而是權限沒有講清楚。',target:'和班組長講清楚哪些人力調度可以自行決定，讓對方不用每次等我。'}};
+const FULL={L:{scene:EX.L[6][0],issue:EX.L[6][2],tags:['卡'],freq:'這週 5 天有 3 天；接班晚開始約 15 分鐘，也常漏掉要注意的事。',who:'作業員',ask:'我指著白板問：「接班時，你最想先知道什麼？」再請對方指給我看。',react:'先說「還好」。我再問哪一格最重要，對方指了「要注意」那一欄。',reply:'我原本想直接說「以後寫清楚一點」，後來先聽完，再說一次我的理解請對方確認。',diff:'接班同仁不知道哪一件要先處理，只能停下來打電話問。',conf:'是，確實困擾',infl:'控制圈：我這一班寫什麼、怎麼交代。影響圈：和前一班組長約定要寫的內容。',first:'先記錄三次交班，看實際少了哪些資訊。',next:'週五和前一班組長一起看紀錄，再把結果告訴接班同仁。',verify:'白板有寫，但大多只寫「有狀況」。最常缺的是「要注意什麼」。',peer:'先別急著換表格，確認是沒寫，還是寫了看不懂。',target:'讓接班的人在開工前，不用打電話就知道三件事：發生什麼、做到哪裡、要注意什麼。'},
+S:{scene:EX.S[0][0],issue:EX.S[0][2],tags:['等','卡'],freq:'上週 4 次，最長等 25 分鐘；班組長也說不確定自己能不能決定。',who:'班組長',ask:'「缺人的時候，你當下能決定到哪裡？哪裡會讓你覺得要先問我？」',react:'對方說曾經自己調過人，事後被念，所以現在都先問。',reply:'我先解釋了當時的原因，後來發現自己在辯解，才改問對方希望怎麼做。',diff:'班組長不確定自己能決定到哪裡，怕調錯人，只好等我。',conf:'是，確實困擾',infl:'控制圈：我怎麼交代權限、怎麼回應。影響圈：和其他主任協調支援的原則。',first:'先請一位班組長列出自認可以決定的情況。',next:'下週一一起確認這份清單，兩週後再看等我決定的次數。',verify:'等待多半發生在班組長其實可以決定的情況，只是沒有人講清楚。',peer:'問題可能不是不主動，而是權限沒有講清楚。',target:'和班組長講清楚哪些人力調度可以自行決定，讓對方不用每次等我。'}};
 const QUIZ=[['換線時，翻了兩個工具櫃才找到扳手。',['找'],'東西不在固定位置，時間花在找。'],['同一個產量數字，寫白板、抄日報，再輸入電腦。',['重'],'同一個數字處理了三次。'],['進入現場前，檢查防護具是否穿戴完整。',['必要'],'這是必要的安全檢查。它需要時間，但不能當成浪費消除。'],['空棧板先放一邊，稍後又移到暫存區。',['搬'],'同一批東西移動了兩次。'],['交班白板只寫「有狀況」，接班後打電話才問清楚。',['卡'],'訊息沒有完整傳到下一個人。'],['兩種標籤顏色相近，貼錯後重新貼。',['錯'],'重點是標示容易看錯，而不是人不小心。']];
-const TASK={L:[['觀察','用改善雷達觀察自己的工作現場'],['詢問','至少與一位作業員簡短互動'],['聆聽','確認作業員覺得哪裡不順或不好做'],['記錄','記下對方的反應和自己的回應'],['同儕交流','與學習夥伴互相確認問題'],['定義','選定一個真實改善機會']],S:[['觀察','觀察所管理班別的工作與管理流程'],['詢問','至少與一位班組長討論工作困難'],['聆聽','了解班組長看見哪些改善機會'],['記錄','記下自己是否傾聽、否定或直接給答案'],['同儕交流','與學習夥伴互相確認問題'],['定義','選定一個可帶領班組長改善的題目']]};
+const TASK=s=>[['步驟一：我看到什麼？',`用改善雷達觀察${s?'所管理班別的工作與管理流程':'自己的工作現場'}`],['步驟二：發生在哪裡？','寫下地點、時間或哪一個流程'],[`步驟三：${s?'班組長':'員工'}有什麼困難？`,s?'了解班組長在管理與流程上的困難':'了解作業員操作時哪裡不好做'],['步驟四：簡單確認（選做）',`用一句簡單的話跟${s?'班組長':'員工'}確認`],['步驟五：和學習夥伴檢核','互相用改善雷達檢查並給回饋']];
+// 當責四問：口訣字、問題、說明、對自己說
+const FOUR=[['看','我看到什麼？','先回到事實，不急著怪人。','實際情況到底是什麼？'],['找','哪些是我可以影響的？','分清楚哪些能控制，哪些不能。','這件事，有哪一部分是我能處理的？'],['做','我可以先做什麼？','不等完美條件，從安全可行的小行動開始。','現在我可以先做哪一件事？'],['追','下一步是什麼？','確認結果、回應對方，不讓事情不了了之。','什麼時候再回來看看結果？']];
 const ASK=[['這一步，好做嗎？','好做','不好做'],['這裡是不是常常要等？','常常','不會'],['哪一個比較方便？','A','B'],['你可以指給我看嗎？','在這裡','沒有']];
 const DEMO=[2,1,1,0,2,1,3,2],RATE=['沒有','偶爾','常常','每天'],KEY='bw-radar-v1';
-const fresh=()=>({role:'L',sel:0,scores:{},items:[],pick:null,tasks:{L:{},S:{}},draft:{tags:[]},edit:null,showEx:true,quiz:0});
+const fresh=()=>({role:'L',sel:0,scores:{},items:[],pick:null,steps:{L:{},S:{}},draft:{tags:[]},edit:null,showEx:true,quiz:0});
 let st=fresh(),ans=null,saved=true,timer;
-const clean=o=>{const f=fresh();if(!o||typeof o!=='object'||!Array.isArray(o.items))return null;const r=Object.assign(f,o);r.role=r.role==='S'?'S':'L';r.sel=Math.min(7,Math.max(0,r.sel|0));r.quiz=Math.min(5,Math.max(0,r.quiz|0));r.scores=r.scores&&typeof r.scores==='object'?r.scores:{};r.tasks={L:{...r.tasks?.L},S:{...r.tasks?.S}};
- const it=x=>({...x,tags:Array.isArray(x.tags)?x.tags.filter(t=>SIG.some(s=>s[0]===t)):[],self:Array.isArray(x.self)?x.self:[],q:x.q&&typeof x.q==='object'?x.q:{}});r.items=r.items.filter(x=>x&&x.id).map(it);r.draft=it(r.draft||{});return r};
+const clean=o=>{const f=fresh();if(!o||typeof o!=='object'||!Array.isArray(o.items))return null;const r=Object.assign(f,o);r.role=r.role==='S'?'S':'L';r.sel=Math.min(7,Math.max(0,r.sel|0));r.quiz=Math.min(5,Math.max(0,r.quiz|0));r.scores=r.scores&&typeof r.scores==='object'?r.scores:{};delete r.tasks;r.steps={L:{...r.steps?.L},S:{...r.steps?.S}};
+ // 舊版紀錄轉成新版：3Q 換題後只沿用「能不能影響」，舊的自我檢核併入「我當時如何回應」
+ const it=x=>{const{under,self,...y}=x,q=y.q&&typeof y.q==='object'?{...y.q}:{};if(q.b&&!q.n)q.n=q.b;delete q.a;delete q.b;delete q.c;if(under==='尚待確認'&&!y.conf)y.conf='尚需進一步了解';if(Array.isArray(self)&&self.length)y.reply=[`（${self.join('、')}）`,y.reply].filter(Boolean).join('');return{...y,tags:Array.isArray(y.tags)?y.tags.filter(t=>SIG.some(s=>s[0]===t)):[],q}};r.items=r.items.filter(x=>x&&x.id).map(it);r.draft=it(r.draft||{});return r};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));saved=true}catch{saved=false}};
 const nowId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const toast=(m,undo)=>{const t=$('#toast');clearTimeout(timer);t.textContent=m;if(undo){const b=document.createElement('button');b.textContent='復原';b.onclick=()=>{undo();t.hidden=true};t.append(b)}t.hidden=false;timer=setTimeout(()=>t.hidden=true,undo?8000:3200)};
@@ -140,10 +143,10 @@ const tags=a=>(a||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join('');
 const RISK=/鉛|硫酸|酸液|電解液|參數|配方|溫度|壓力|電流|電壓|檢驗|品檢|護具|防護|口罩|安全|連鎖|光柵|設備|機台|SOP|製程/i,BLAME=/不小心|不認真|懶|態度|不配合|不主動|亂放|粗心|散漫|都不|太慢|學不會/;
 const risk=t=>{const m=(t||'').match(RISK);return m?`提到「${m[0]}」：可能涉及安全、品質或製程。可以觀察和記錄，不要自行更動，先找權責主管確認。`:''};
 const blame=t=>{const m=(t||'').match(BLAME);return m?`「${m[0]}」比較像對人的評價。試著改寫成看得到的事實：在哪裡、發生什麼、幾次、多久。`:''};
-const verdict=q=>{if(q.gate==='是'||q.gate==='不確定')return['先確認，不自行試驗','可以保留觀察紀錄和現況證據，交給權責主管依公司程序處理。',1];
- const a=[q.a,q.b,q.c];if(a.some(x=>!x)||!q.gate)return['','回答四題後，會看到建議。',0];
- if(q.b==='否')return['換個切入點','這件事不在你能影響的範圍。找出其中你能做的一段，或帶去和主管討論。',0];
- if(a.every(x=>x==='是'))return['適合當 Challenge #1','常發生或影響大、自己能影響，也能從小步開始。',2];
+const verdict=q=>{if(q.gate==='是'||q.gate==='不確定')return['先確認，不自行試驗','可以保留觀察紀錄和現況證據，交給權責主管。高風險問題先依異常通報處理。',1];
+ const a=[q.f,q.i,q.n];if(a.some(x=>!x)||!q.gate)return['','回答四題後，會看到建議。',0];
+ if(q.n==='否')return['換個切入點','這件事不在你能影響的範圍。找出其中你能做的一段，或找適合的權責單位合作。',0];
+ if(a.every(x=>x==='是'))return['值得優先改善','高頻、有影響，而且我們能動，適合當課後挑戰 #1。',2];
  return['回現場再看一次','補上次數、時間，或先問一位部屬，再決定。',0]};
 
 function radar(){const n=SIG.length,any=Object.keys(st.scores).length,C=240,R=160,P=(r,a)=>[C+r*Math.sin(a),C-r*Math.cos(a)].map(x=>x.toFixed(1)).join(' ');
@@ -153,16 +156,16 @@ function radar(){const n=SIG.length,any=Object.keys(st.scores).length,C=240,R=16
 
 const V={
 radar(){const i=st.sel,s=SIG[i],e=EX[st.role][i],any=Object.keys(st.scores).length,top=Object.entries(st.scores).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
-return`<section class="field"><div class="in"><h1>不順，就是改善的訊號</h1><p style="margin-top:8px">點一個字，想想你的現場多久發生一次。八個都看完，就知道先改善哪裡。</p>
+return`<section class="field"><div class="in"><h1>不順，就是改善的訊號</h1><p style="margin-top:8px">點一個字，想想你的現場多久發生一次。八個都看完，再選一題做課後挑戰。</p>
 <div class="scope" style="margin-top:14px"><div>${radar()}<p style="text-align:center">${any?`已掃描 ${any} / 8，黃色越大代表越常發生 <button class="plain" style="color:#fff" id="b-rescan" data-a="rescan">重新掃描</button>`:'淺色是示範結果，評分後會換成你自己的雷達'}</p></div>
 <div class="card gap"><div class="sig"><b>${s[0]}</b><div><h2 style="font-size:22px">${s[1]}</h2><p class="mute">桌遊裡：${s[3]}</p></div></div>
 <div><h3>${st.role==='L'?'在產線上看':'在管理流程裡看'}</h3><ul>${s[st.role==='L'?4:5].map(x=>`<li>${x}</li>`).join('')}</ul></div>
-<div><h3 id="rq">${s[2]}</h3><div class="rate" role="group" aria-labelledby="rq">${RATE.map((r,v)=>`<button id="r${v}" data-a="rate" data-v="${v}" ${press(st.scores[i]===v)}>${r}</button>`).join('')}</div></div>
+<div><h3>${s[2]}</h3><p id="rq">這種情況多久發生一次？</p><div class="rate" role="group" aria-labelledby="rq">${RATE.map((r,v)=>`<button id="r${v}" data-a="rate" data-v="${v}" ${press(st.scores[i]===v)}>${r}</button>`).join('')}</div></div>
 <p class="hint"><b>範例　</b>${e[2]}</p>
 <div class="row"><button class="main" id="b-note" data-a="note">記下我的「${s[0]}」</button><button id="b-next" data-a="next">${i===7?'回到「等」':'下一個：'+SIG[i+1][0]}</button></div></div></div></div></section>
 ${top.length?`<section class="band tint"><div class="in"><h2>你最常遇到的是「${top.map(x=>SIG[x[0]][0]).join('、')}」</h2><p style="margin:8px 0 16px">從最常發生的開始，回想最近一次的實際情況，把它寫下來。</p><div class="row">${top.map(x=>`<button data-a="noteof" data-v="${x[0]}" id="n${x[0]}">記錄「${SIG[x[0]][0]}」</button>`).join('')}</div></div></section>`:''}
-<section class="band"><div class="in"><h2>課中：25 分鐘找到一個改善題目</h2><ol class="steps"><li><b>5 分鐘</b>掃描八個訊號</li><li><b>7 分鐘</b><a href="#log">寫下 1 到 3 個不順</a></li><li><b>5 分鐘</b>用 3Q 篩選題目</li><li><b>5 分鐘</b>和夥伴互相確認</li><li><b>3 分鐘</b>選定一題</li></ol><p class="mute" style="margin-top:18px">各步驟時間為建議值，講師可依現場調整。</p></div></section>
-<section class="band tint"><div class="in two" style="margin-top:0"><div class="gap"><h2>課後：3 到 4 週，先看，也先聽</h2><p>先不要急著改。回到現場觀察、問一位部屬、記下自己的回應，再和學習夥伴確認。</p><a class="btn main" href="#challenge">打開課後挑戰</a></div><div class="gap"><h2>不知道怎麼寫？先看範例</h2><p>八個訊號各有一則${st.role==='L'?'班組長':'主任'}範例，對照「抱怨」和「事實」兩種寫法，可以直接拿來改。</p><a class="btn" href="#examples">看範例和小練習</a></div></div></section>`},
+<section class="band"><div class="in"><h2>從一個不順，走到我能做的下一步</h2><ol class="steps"><li><b>改善雷達</b>哪裡不順？<br><a href="#log">把看到的記下來</a></li><li><b>3Q 篩選</b>哪一件值得優先改善？<br>常不常、影響大不大、能不能影響</li><li><b>當責四問</b>這件事，我可以做什麼？<br><a href="#challenge">看、找、做、追</a></li></ol></div></section>
+<section class="band tint"><div class="in two" style="margin-top:0"><div class="gap"><h2>課後挑戰 #1：不急著改，先學會看</h2><p>用 3 到 4 週，從真實現場看見一個改善機會。共五個步驟，跟部屬確認的那一步可以自行選擇。</p><a class="btn main" href="#challenge">打開課後挑戰</a></div><div class="gap"><h2>不知道怎麼寫？先看範例</h2><p>八個訊號各有一則${st.role==='L'?'班組長':'主任'}範例，對照「抱怨」和「事實」兩種寫法，可以直接拿來改。</p><a class="btn" href="#examples">看範例和小練習</a></div></div></section>`},
 
 log(){const d=st.draft,i=Math.max(0,SIG.findIndex(s=>s[0]===d.tags[0])),e=EX[st.role][i];
 return`<section class="band"><div class="in"><h1>把不順寫下來</h1><p style="margin-top:8px">寫看得到的事實就好，不用先想解法。一分鐘可以完成一則。</p><div class="two">
@@ -173,38 +176,43 @@ return`<section class="band"><div class="in"><h1>把不順寫下來</h1><p style
 <p class="hint" id="w-blame">${blame(d.issue)}</p><p class="warn" id="w-risk">${risk((d.scene||'')+(d.issue||''))}</p>
 <div><label for="d-freq">多久一次？造成什麼影響？</label><input type="text" id="d-freq" data-d="freq" value="${esc(d.freq)}" placeholder="例：一週 3 次，每次約 10 分鐘"></div>
 <div class="row"><button class="main" id="b-save">${st.edit?'儲存修改':'加入我的清單'}</button><button type="button" id="b-fill" data-a="fill">帶入範例試填</button>${st.edit||d.issue||d.scene||d.freq?`<button type="button" class="plain" id="b-clear" data-a="clear">${st.edit?'取消修改':'清空'}</button>`:''}</div></form>
-<div><h2 style="margin-bottom:14px">我的清單${st.items.length?`（${st.items.length}）`:''}</h2>${st.items.length?st.items.map(card).join(''):`<div class="item"><p class="mute">範例，加入第一則後會消失</p><p style="margin:8px 0">${tags(['卡'])}<b>${EX.L[6][0]}</b></p><p>${EX.L[6][2]}</p><p class="verdict">3Q 結果：適合當 Challenge #1</p></div><p class="mute" style="margin-top:14px">每則加入後，可以用 3Q 判斷適不適合當改善題目。</p>`}
+<div><h2 style="margin-bottom:14px">我的清單${st.items.length?`（${st.items.length}）`:''}</h2>${st.items.length?st.items.map(card).join(''):`<div class="item"><p class="mute">範例，加入第一則後會消失</p><p style="margin:8px 0">${tags(['卡'])}<b>${EX.L[6][0]}</b></p><p>${EX.L[6][2]}</p><p class="verdict">3Q 結果：值得優先改善</p></div><p class="mute" style="margin-top:14px">每則加入後，可以用 3Q 判斷適不適合當改善題目。</p>`}
 ${st.items.length?`<p style="margin-top:16px"><button id="b-copyall" data-a="copyall">複製全部紀錄</button></p>`:''}</div></div></div></section>`},
 
-challenge(){const o=st.items.find(x=>x.id===st.pick),r=st.role,x=FULL[r],T=TASK[r],n=Object.values(st.tasks[r]).filter(Boolean).length;
+challenge(){const o=st.items.find(x=>x.id===st.pick),r=st.role,x=FULL[r],T=TASK(r==='S'),n=Object.values(st.steps[r]).filter(Boolean).length;
 const ta=(k,l,h)=>`<div><label for="c-${k}">${l}</label>${h?`<small class="mute">${h}</small>`:''}<textarea id="c-${k}" data-c="${k}">${esc(o[k])}</textarea><p class="ex"><b>範例</b>${x[k]}</p></div>`;
 const ch=(k,l,opts,multi,h)=>`<div><span class="lab">${l}</span>${h?`<small class="mute">${h}</small>`:''}<div class="chips" role="group" aria-label="${l}">${opts.map((v,i)=>`<button id="c-${k}${i}" data-a="${multi?'cmulti':'cone'}" data-k="${k}" data-v="${v}" ${press(multi?(o[k]||[]).includes(v):o[k]===v)}>${v}</button>`).join('')}</div><p class="ex"><b>範例</b>${multi?x[k].join('、'):x[k]}</p></div>`;
-return`<section class="band"><div class="in"><h1>Challenge #1：看見一個值得改善的地方</h1><p style="margin-top:8px">3 到 4 週內完成六件小事。先學會看，也學會聽。不用做簡報，也不要求量化成果。</p>
-<h2 style="margin-top:28px">${r==='L'?'班組長':'主任'}的六個任務　<span id="tn">${n} / 6</span></h2>
-<ul class="tasks">${T.map((t,i)=>`<li><label for="k${i}"><input type="checkbox" id="k${i}" data-t="${i}" ${st.tasks[r][i]?'checked':''}><span><b>${t[0]}</b>${t[1]}</span></label></li>`).join('')}</ul></div></section>
-<section class="band field"><div class="in"><h2>問一位部屬，從一句簡單的話開始</h2><p style="margin-top:6px">${r==='L'?'點一句放大給同仁看，請對方用手指選。不確定對方懂不懂，就記為「尚待確認」，點頭或沉默不等於同意。':'先問班組長看到什麼，聽完再回應。下面四句適合在現場和作業員一起使用。'}</p><div class="asks" style="color:var(--ink)">${ASK.map((a,i)=>`<button id="a${i}" data-a="ask" data-v="${i}">${a[0]}</button>`).join('')}</div></div></section>
+return`<section class="band"><div class="in"><h1>課後挑戰 #1：從真實現場看見改善機會</h1><p style="margin-top:8px">時間約 3 到 4 週。這次先不用急著改，先學會看。不用做簡報，也不要求量化成果。</p>
+<h2 style="margin-top:28px">${r==='L'?'班組長':'主任'}的五個步驟　<span id="tn">${n} / 5</span></h2>
+<ul class="tasks">${T.map((t,i)=>`<li><label for="k${i}"><input type="checkbox" id="k${i}" data-t="${i}" ${st.steps[r][i]?'checked':''}><span><b>${t[0]}</b>${t[1]}</span></label></li>`).join('')}</ul></div></section>
+<section class="band field"><div class="in"><h2>當責四問：這件事，我可以做什麼？</h2><p style="margin-top:6px">當責不是全部自己扛，而是即使不能控制全部，也能找到自己的下一步。</p><div class="four">${FOUR.map(f=>`<div><b>${f[0]}</b><h3>${f[1]}</h3><p>${f[2]}</p><p>「${f[3]}」</p></div>`).join("")}</div></div></section>
+<section class="band"><div class="in"><h2>步驟四（選做）：從一句簡單的話開始</h2><p style="margin-top:6px">${r==='L'?'點一句放大給同仁看，請對方用手指選。不確定對方懂不懂，就記為「尚需進一步了解」，點頭或沉默不等於同意。':'先問班組長看到什麼，聽完再回應。下面四句適合在現場和作業員一起使用。'}</p><div class="asks">${ASK.map((a,i)=>`<button id="a${i}" data-a="ask" data-v="${i}">${a[0]}</button>`).join('')}</div></div></section>
 <section class="band tint"><div class="in">${!o?`<h2>選一題，開始填一頁紀錄</h2>${st.items.length?`<p style="margin:8px 0 16px">從你的清單挑一題。之後可以再換。</p>${st.items.map(i=>`<div class="item"><p>${tags(i.tags)}<b>${esc(i.scene||'未填場景')}</b></p><p style="margin:6px 0 12px">${esc(i.issue)}</p><button class="main" id="p-${esc(i.id)}" data-a="pick" data-v="${esc(i.id)}">選這一題</button></div>`).join('')}`:`<p style="margin:8px 0 16px">清單裡還沒有紀錄。先記下一個不順，再回來這裡。</p><div class="row"><a class="btn main" href="#log">去記錄機會</a><a class="btn" href="#examples">看填好的完整範例</a></div>`}`
 :`<div class="row" style="justify-content:space-between"><h2>我的一頁紀錄</h2><div class="row"><button id="b-ex" data-a="toggleex">${st.showEx?'隱藏':'顯示'}每欄範例</button><button id="b-unpick" data-a="unpick">換一題</button></div></div>
 <div class="done" id="done" style="margin-top:16px" aria-live="polite">${done(o)}</div><p class="warn" id="cw" style="margin-top:12px">${gate(o)}</p>
-<div class="two form-w ${st.showEx?'':'hideex'}"><div class="form"><h3>看到什麼</h3>${ta('scene','我觀察的工作場景')}${ta('issue','我看到的不順')}${ch('tags','對應的改善雷達',SIG.map(s=>s[0]),1)}${ta('freq','發生頻率及影響')}${ta('target','我現在真正想改善的是','和部屬、同儕談過後再填')}</div>
-<div class="form"><h3>聽到什麼</h3>${ch('who','我與哪一類部屬互動',['作業員','班組長'])}${ta('ask','我怎麼詢問或確認')}${ta('react','對方的反應是什麼','不寫姓名或工號')}${ch('under','對方理解我的問題嗎',['已確認理解','尚待確認'])}${ta('reply','我當時如何回應')}${ch('self','我當時做了什麼（可複選）',['有傾聽','否定對方','直接給答案'],1,'誠實記下就好，下一堂課會用到')}${ta('peer','同儕給我的提醒')}</div></div>
-<p class="row" style="margin-top:18px"><button class="main" id="b-copy" data-a="copyone">複製這份紀錄</button><span class="mute">貼到訊息或文件，交給講師或和學習夥伴討論</span></p>`}</div></section>`},
+<div class="two form-w ${st.showEx?'':'hideex'}"><div class="form"><h3>步驟一：我看到什麼？</h3>${ta('issue','我看到的不順')}${ch('tags','對應的改善雷達',SIG.map(s=>s[0]),1)}${ta('freq','發生頻率及影響')}<h3>步驟二：發生在哪裡？</h3>${ta('scene','工作場景')}<h3>步驟三：${r==='S'?'班組長':'員工'}有什麼困難？</h3>${ta('diff','我看到的困難')}</div>
+<div class="form"><h3>步驟四：簡單確認（選做）</h3>${ch('who','我跟誰確認',['作業員','班組長'])}${ta('ask','我怎麼詢問或確認')}${ch('conf','確認結果',['是，確實困擾','偶爾發生','對方認為不是問題','尚需進一步了解'])}${ta('react','對方的反應','不寫姓名或工號')}${ta('reply','我當時如何回應','有沒有先聽完，或忍不住直接給答案')}<h3>步驟五：和學習夥伴檢核</h3>${ta('peer','夥伴用改善雷達幫我看到什麼')}</div></div>
+<div class="${st.showEx?'':'hideex'}"><h2 style="margin-top:34px">用當責四問，找到下一步</h2><div class="fill"><div><span class="lab">看：我看到什麼？</span><p class="said" id="said">${esc(o.issue)||'先填步驟一'}</p><p class="mute">取自步驟一。確認寫的是事實，不是評價。</p></div>${ta('infl','找：哪些是我可以影響的？','控制圈是我能直接改變的，影響圈是我能溝通協調的')}${ta('first','做：我可以先做什麼？','例如先觀察、先記錄、先問一個人')}${ta('next','追：下一步是什麼？','寫下什麼時候確認，以及要回覆誰')}</div>
+<h2 style="margin-top:34px">準備模組二的 3 分鐘 Better Way Story</h2><p style="margin-top:6px">下一堂課開場會在組內分享。回到現場再看一次後，補上這兩欄。</p><div class="fill">${ta('verify','我回現場驗證後，發現什麼？')}${ta('target','我現在真正想改善的是什麼？')}</div></div>
+<p class="row" style="margin-top:18px"><button class="main" id="b-copy" data-a="copyone">複製這份紀錄</button><button id="b-story" data-a="story">複製 3 分鐘分享稿</button><span class="mute">貼到訊息或文件，交給講師或和學習夥伴討論</span></p>`}</div></section>`},
 
 examples(){const r=st.role,x=FULL[r],q=QUIZ[st.quiz],ok=ans&&q[1].includes(ans);
 return`<section class="band"><div class="in"><h1>${r==='L'?'班組長':'主任'}的八個現場範例</h1><p style="margin-top:8px">同一件事，寫成抱怨很難改，寫成事實就看得到下一步。右上角可以切換角色。</p><p class="mute">以下情境與數字都是教學用的虛構範例，不是希世比的實際資料。</p><div style="margin-top:22px">
 ${SIG.map((s,i)=>{const e=EX[r][i];return`<article class="eg"><b>${s[0]}</b><div><h3 style="margin-bottom:8px">${e[0]}</h3><div class="cmp"><div><small>像抱怨</small><br>${e[1]}</div><div><small>看得到的事實</small><br>${e[2]}</div></div><div class="more"><p><b>可以這樣問</b><br>「${e[3]}」</p><p><b>可討論的第一小步</b><br>${e[4]}</p><button id="u${i}" data-a="use" data-v="${i}">拿來改成我的</button></div></div></article>`}).join('')}</div></div></section>
 <section class="band field"><div class="in"><h2>練習：這是哪一種訊號？</h2><p style="margin:6px 0 14px">第 ${st.quiz+1} 題，共 ${QUIZ.length} 題</p><div class="card"><p style="font-size:clamp(21px,3vw,28px);font-weight:700;line-height:1.45">${q[0]}</p><div class="chips" style="margin-top:16px">${[...SIG.map(s=>s[0]),'必要'].map((v,i)=>`<button id="z${i}" data-a="quiz" data-v="${v}" ${press(ans===v)}>${v==='必要'?'這是必要檢查':v}</button>`).join('')}</div><div aria-live="polite">${ans?`<p class="${ok?'hint':'warn'}" style="margin-top:14px">${ok?'答對了。'+q[2]:'再想想。這裡主要多花掉的是什麼？'}</p>`:''}</div><p style="margin-top:14px"><button id="b-nq" data-a="nq">${st.quiz===QUIZ.length-1?'重新練習':'下一題'}</button></p></div></div></section>
-<section class="band tint"><div class="in"><h2>填好的 Challenge #1 長這樣</h2><p style="margin:8px 0 18px">${r==='L'?'班組長':'主任'}版虛構範例。短短幾句就夠，重點是真實。</p><table><tbody>${FIELDS.map(([k,l])=>`<tr><th>${l}</th><td>${Array.isArray(x[k])?x[k].join('、'):x[k]}</td></tr>`).join('')}</tbody></table><p style="margin-top:18px"><a class="btn main" href="#challenge">開始填我的</a></p></div></section>`}};
+<section class="band"><div class="in"><h2>把抱怨換成當責的問法</h2><div style="margin-top:18px">${TURN.map(t=>`<div class="cmp" style="margin-top:8px"><div>${t[0]}</div><div>${t[1]}</div></div>`).join('')}</div></div></section><section class="band tint"><div class="in"><h2>填好的課後挑戰 #1 長這樣</h2><p style="margin:8px 0 18px">${r==='L'?'班組長':'主任'}版虛構範例。短短幾句就夠，重點是真實。</p><table><tbody>${FIELDS.map(([k,l])=>`<tr><th>${l}</th><td>${Array.isArray(x[k])?x[k].join('、'):x[k]}</td></tr>`).join('')}</tbody></table><p style="margin-top:18px"><a class="btn main" href="#challenge">開始填我的</a></p></div></section>`}};
 
-const FIELDS=[['scene','我觀察的工作場景'],['issue','我看到的不順'],['tags','對應的改善雷達'],['freq','發生頻率及影響'],['who','我與哪一類部屬互動'],['ask','我怎麼詢問或確認'],['react','對方的反應'],['under','對方是否理解'],['reply','我當時如何回應'],['self','我當時做了什麼'],['peer','同儕給我的提醒'],['target','我現在真正想改善的是']];
+const TURN=[['員工就是不主動','我可以改變哪一個管理行為，讓對方比較願意提出？'],['其他單位一直不處理','我可以提供什麼資訊，讓其他單位比較容易判斷？'],['夜班就是比較難管','夜班有哪些條件不同？我能先改善哪一點？'],['公司沒有獎勵','即使沒有獎金，我有哪些方式可以回應與肯定？']];
+const FIELDS=[['issue','步驟一：我看到的不順'],['tags','對應的改善雷達'],['freq','發生頻率及影響'],['scene','步驟二：發生在哪裡'],['diff','步驟三：看到的困難'],['who','步驟四（選做）：跟誰確認'],['ask','我怎麼詢問或確認'],['conf','確認結果'],['react','對方的反應'],['reply','我當時如何回應'],['peer','步驟五：夥伴的回饋'],['infl','當責四問：哪些是我可以影響的'],['first','當責四問：我可以先做什麼'],['next','當責四問：下一步是什麼'],['verify','回現場驗證後的發現'],['target','我現在真正想改善的是']];
 const has=(o,k)=>Array.isArray(o[k])?o[k].length>0:!!(o[k]||'').trim();
-const done=o=>[['一個真實改善機會',['scene','issue','tags','target']],['一次真實部屬互動',['who','ask','react','reply']],['一份簡單紀錄',FIELDS.map(f=>f[0])]].map(([t,k])=>{const m=k.filter(f=>!has(o,f)).length;return`<div class="${m?'':'ok'}"><b>${t}</b>${m?`還有 ${m} 欄`:'已完成'}</div>`}).join('');
-const gate=o=>o.q?.gate==='是'||o.q?.gate==='不確定'?'這題在篩選時標示可能涉及安全、品質或製程。只做觀察和記錄，依公司程序確認後再談試驗。':risk([o.scene,o.issue,o.target].join(' '));
-function card(o){const q=o.q||{},v=verdict(q),id=esc(o.id),Q=[['a','常常發生，或影響很大？'],['b','我或我的團隊能影響？'],['c','可以先從一小步開始？'],['gate','涉及安全、品質或製程規範？']];
+const done=o=>[['看見：步驟一到三',['issue','tags','freq','scene','diff']],['檢核：步驟五',['peer']],['行動：當責四問',['issue','infl','first','next']]].map(([t,k])=>{const m=k.filter(f=>!has(o,f)).length;return`<div class="${m?'':'ok'}"><b>${t}</b>${m?`還有 ${m} 欄`:'已完成'}</div>`}).join('');
+const gate=o=>o.q?.gate==='是'||o.q?.gate==='不確定'?'這題在篩選時標示可能涉及安全、品質或製程。只做觀察和記錄，依公司程序確認後再談試驗。':risk([o.scene,o.issue,o.first,o.next,o.target].join(' '));
+function card(o){const q=o.q||{},v=verdict(q),id=esc(o.id),Q=[['f','常不常？是經常發生的問題'],['i','影響大不大？影響效率、時間或工作情緒'],['n','能不能影響？我們可以採取行動'],['gate','安全確認：涉及安全、品質或製程規範？']];
 return`<article class="item ${st.pick===o.id?'pick':''}"><p>${tags(o.tags)}<b>${esc(o.scene||'未填場景')}</b></p><p style="margin:8px 0;white-space:pre-wrap">${esc(o.issue)}</p>${o.freq?`<p class="mute">${esc(o.freq)}</p>`:''}${v[2]===1?'':`<p class="warn" style="margin-top:8px">${risk((o.scene||'')+(o.issue||''))}</p>`}
-<details ${q.a||q.b||q.c||q.gate||o.id===st.items[0].id?'open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;padding-block:8px">3Q 篩選，加一道安全確認</summary>${Q.map(([k,l])=>`<div class="q"><span>${l}</span><div class="row" role="group" aria-label="${l}">${['是','不確定','否'].map((a,i)=>`<button id="${id}-${k}${i}" data-a="q" data-id="${id}" data-k="${k}" data-v="${a}" ${press(q[k]===a)}>${a}</button>`).join('')}</div></div>`).join('')}<p class="${v[2]===1?'warn':v[2]===2?'hint':''} verdict">${v[0]?v[0]+'：':''}<span style="font-weight:400">${v[1]}</span></p></details>
+<details ${q.f||q.i||q.n||q.gate||o.id===st.items[0].id?'open':''} style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;padding-block:8px">3Q 篩選，加一道安全確認</summary>${Q.map(([k,l])=>`<div class="q"><span>${l}</span><div class="row" role="group" aria-label="${l}">${['是','不確定','否'].map((a,i)=>`<button id="${id}-${k}${i}" data-a="q" data-id="${id}" data-k="${k}" data-v="${a}" ${press(q[k]===a)}>${a}</button>`).join('')}</div></div>`).join('')}<p class="${v[2]===1?'warn':v[2]===2?'hint':''} verdict">${v[0]?v[0]+'：':''}<span style="font-weight:400">${v[1]}</span></p></details>
 <div class="row" style="margin-top:10px">${st.pick===o.id?'<a class="btn main" href="#challenge">已選定，去填紀錄</a>':`<button id="p-${id}" data-a="pick" data-v="${id}">${v[2]===1?'選為觀察題目':'選為挑戰題目'}</button>`}<button class="plain" id="e-${id}" data-a="edit" data-v="${id}">修改</button><button class="plain" id="x-${id}" data-a="del" data-v="${id}">刪除</button></div></article>`}
-const text=o=>`【Better Way Challenge #1】\n角色：${st.role==='L'?'班組長':'主任'}\n`+FIELDS.map(([k,l])=>`${l}：${Array.isArray(o[k])?o[k].join('、')||'（未填）':(o[k]||'').trim()||'（未填）'}`).join('\n')+(gate(o)?'\n注意：可能涉及安全、品質或製程，試驗前須依公司程序核准。':'');
+const text=o=>`【The Better Way Module 1 課後挑戰 #1】\n角色：${st.role==='L'?'班組長':'主任'}\n`+FIELDS.map(([k,l])=>`${l}：${Array.isArray(o[k])?o[k].join('、')||'（未填）':(o[k]||'').trim()||'（未填）'}`).join('\n')+(gate(o)?'\n注意：可能涉及安全、品質或製程，試驗前須依公司程序核准。':'');
+const story=o=>'【3 分鐘 Better Way Story】\n'+[['我原來看到什麼？','issue'],['夥伴幫我看到什麼？','peer'],['我回現場驗證後發現什麼？','verify'],['我現在真正想改善的是什麼？','target']].map(([l,k],i)=>`${i+1}. ${l}\n${(o[k]||'').trim()||'（未填）'}`).join('\n');
 const brief=(o,i)=>`${i+1}. [${o.tags.join('、')}] ${o.scene||''}\n   ${o.issue||''}\n   頻率及影響：${o.freq||'（未填）'}\n   3Q：${verdict(o.q||{})[0]||'尚未篩選'}`;
 
 const page=()=>{const h=location.hash.slice(1);return V[h]?h:'radar'};
@@ -224,7 +232,7 @@ pick(v){st.pick=v;save();go('challenge');return 1},unpick(){st.pick=null},
 edit(v){const o=st.items.find(x=>x.id===v);st.edit=v;st.draft=JSON.parse(JSON.stringify(o));save();draw(false);scrollTo(0,0);$('#d-issue').focus();return 1},
 del(v){const i=st.items.findIndex(x=>x.id===v),o=st.items[i],p=st.pick;st.items.splice(i,1);if(p===v)st.pick=null;if(st.edit===v)A.clear();toast('已刪除一則紀錄',()=>{st.items.splice(i,0,o);st.pick=p;save();draw()})},
 cone(v,b){const o=cur(),k=b.dataset.k;o[k]=o[k]===v?'':v},cmulti(v,b){const o=cur(),k=b.dataset.k,a=o[k]=o[k]||[];a.includes(v)?a.splice(a.indexOf(v),1):a.push(v)},
-toggleex(){st.showEx=!st.showEx},copyone(){copy(text(cur()));return 1},copyall(){copy('【Better Way 改善機會清單】\n'+st.items.map(brief).join('\n'));return 1},
+toggleex(){st.showEx=!st.showEx},copyone(){copy(text(cur()));return 1},story(){copy(story(cur()));return 1},copyall(){copy('【Better Way 改善機會清單】\n'+st.items.map(brief).join('\n'));return 1},
 quiz(v){ans=v},nq(){st.quiz=(st.quiz+1)%QUIZ.length;ans=null},
 ask(v){const a=ASK[v],ic=['<circle cx="32" cy="32" r="24"/>','<path d="M12 12L52 52M52 12L12 52"/>'];dlg(`<p class="huge">${a[0]}</p><div class="ab">${[1,2].map(i=>`<button data-a="chosen">${a[1]==='A'?'':`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true">${ic[i-1]}</svg>`}${a[i]}</button>`).join('')}</div><p class="row" style="margin-top:16px;justify-content:space-between"><span class="mute">選完再請對方指給你看，確認理解一致</span><button data-a="close">關閉</button></p>`);return 1},
 chosen(v,b){b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));return 1},close(){$('#dlg').close();return 1},
@@ -235,9 +243,9 @@ reset(){dlg(`<h2>清空這台裝置上的紀錄？</h2><p style="margin:10px 0 1
 doreset(){const old=st;st=fresh();$('#dlg').close();toast('已清空',()=>{st=old;save();draw()})}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(!A[b.dataset.a](b.dataset.v,b)){save();draw();if(!saved)toast('這個瀏覽器無法儲存，離開前請先複製紀錄')}});
 document.addEventListener('keydown',e=>{const w=e.target.closest?.('.w');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.sel(w.dataset.v);save();draw()}});
-document.addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;if(d.d){st.draft[d.d]=v;$('#w-blame').textContent=blame(st.draft.issue);$('#w-risk').textContent=risk((st.draft.scene||'')+(st.draft.issue||''))}else if(d.c){const o=cur();o[d.c]=v;$('#done').innerHTML=done(o);$('#cw').textContent=gate(o)}else if(d.t!=null){st.tasks[st.role][d.t]=e.target.checked;$('#tn').textContent=Object.values(st.tasks[st.role]).filter(Boolean).length+' / 6'}else return;save()});
+document.addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;if(d.d){st.draft[d.d]=v;$('#w-blame').textContent=blame(st.draft.issue);$('#w-risk').textContent=risk((st.draft.scene||'')+(st.draft.issue||''))}else if(d.c){const o=cur();o[d.c]=v;$('#done').innerHTML=done(o);$('#cw').textContent=gate(o);if(d.c==='issue')$('#said').textContent=v||'先填步驟一'}else if(d.t!=null){st.steps[st.role][d.t]=e.target.checked;$('#tn').textContent=Object.values(st.steps[st.role]).filter(Boolean).length+' / 5'}else return;save()});
 document.addEventListener('submit',e=>{e.preventDefault();const d=st.draft;if(!(d.issue||'').trim()){toast('請先寫下看到的不順');$('#d-issue').focus();return}if(!d.tags.length){toast('請選一個雷達訊號');return}
-if(st.edit){const i=st.items.findIndex(x=>x.id===st.edit);if(i>=0)st.items[i]={...st.items[i],scene:d.scene,issue:d.issue,freq:d.freq,tags:d.tags};toast('已儲存修改')}else{st.items.unshift({...d,id:nowId(),q:{},self:[],who:''});toast('已加入，接著用 3Q 看適不適合')}
+if(st.edit){const i=st.items.findIndex(x=>x.id===st.edit);if(i>=0)st.items[i]={...st.items[i],scene:d.scene,issue:d.issue,freq:d.freq,tags:d.tags};toast('已儲存修改')}else{st.items.unshift({...d,id:nowId(),q:{},who:''});toast('已加入，接著用 3Q 看適不適合')}
 st.draft={tags:[]};st.edit=null;save();draw(false);if(innerWidth<861)$('.item').scrollIntoView({block:'start'})});
 addEventListener('hashchange',()=>{ans=null;draw(false);scrollTo(0,0)});
 const boot=d=>{let o=null;try{o=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}st=o||clean(d)||fresh();draw(false)};
