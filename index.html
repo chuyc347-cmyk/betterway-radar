@@ -80,9 +80,10 @@ footer{background:var(--night);color:#fff;padding-block:30px}footer button{color
 <header><div class="in"><div class="brand"><span>The Better Way Module 1</span><b>Better Way 改善雷達</b></div>
 <nav aria-label="主要頁面"><a href="#radar">雷達</a><a href="#log">記錄機會</a><a href="#challenge">課後挑戰</a><a href="#examples">範例</a></nav>
 <div class="role" role="group" aria-label="我的角色"><span>我是</span><button id="role-L" data-a="role" data-v="L">班組長</button><button id="role-S" data-a="role" data-v="S">主任</button></div></div></header>
+<div id="inline" class="hint" style="border-radius:0" hidden><div class="in"><b>你正在 LINE 裡開啟這個網站，檔案可能存不下來。</b><br><a id="ext" style="color:#0d1633;font-weight:700" href="">改用手機瀏覽器開啟</a>，再開始填寫。已經填過的人，先到頁尾按「備份或換裝置」複製，再到瀏覽器還原。</div></div>
 <main id="app"></main>
 <footer><div class="in"><p><b>必要的安全檢查、品質確認及製程管制，不是浪費。</b>涉及鉛、硫酸、設備安全、製程參數、品質檢驗或防護設備的事項，不得自行試驗，請先依公司程序取得核准。高風險問題先依異常通報處理，不能用 3Q 取代安全程序。</p>
-<p style="margin-top:10px">紀錄只存在這台裝置的瀏覽器，別人看不到，清除瀏覽資料後也會消失。請勿填寫同仁姓名、工號或公司機密。</p>
+<p style="margin-top:10px">紀錄存在這台裝置的瀏覽器，清除瀏覽資料後會消失，請記得下載檔案。除非你自己傳送或繳交，別人看不到。請勿填寫同仁姓名、工號或公司機密。</p>
 <div class="row"><button id="b-backup" data-a="backup">備份或換裝置</button><button id="b-reset" data-a="reset">清空我的紀錄</button></div></div></footer>
 <dialog id="dlg" aria-label="對話視窗"></dialog>
 <div id="toast" role="status" hidden></div>
@@ -126,9 +127,11 @@ const TASK=s=>[['步驟一：我看到什麼？',`用改善雷達觀察${s?'所�
 const FOUR=[['看','我看到什麼？','先回到事實，不急著怪人。','實際情況到底是什麼？'],['找','哪些是我可以影響的？','分清楚哪些能控制，哪些不能。','這件事，有哪一部分是我能處理的？'],['做','我可以先做什麼？','不等完美條件，從安全可行的小行動開始。','現在我可以先做哪一件事？'],['追','下一步是什麼？','確認結果、回應對方，不讓事情不了了之。','什麼時候再回來看看結果？']];
 const ASK=[['這一步，好做嗎？','好做','不好做'],['這裡是不是常常要等？','常常','不會'],['哪一個比較方便？','A','B'],['你可以指給我看嗎？','在這裡','沒有']];
 const DEMO=[2,1,1,0,2,1,3,2],RATE=['沒有','偶爾','常常','每天'],KEY='bw-radar-v1';
-const fresh=()=>({role:'L',sel:0,scores:{},items:[],pick:null,steps:{L:{},S:{}},draft:{tags:[]},edit:null,showEx:true,quiz:0});
+// 收件網址：填入 Apps Script 部署後的網址（https://script.google.com/macros/s/…/exec），就會出現「繳交給講師」
+const ENDPOINT='';
+const fresh=()=>({role:'L',sel:0,scores:{},items:[],pick:null,steps:{L:{},S:{}},draft:{tags:[]},me:{name:'',dept:''},edit:null,showEx:true,quiz:0});
 let st=fresh(),ans=null,saved=true,timer;
-const clean=o=>{const f=fresh();if(!o||typeof o!=='object'||!Array.isArray(o.items))return null;const r=Object.assign(f,o);r.role=r.role==='S'?'S':'L';r.sel=Math.min(7,Math.max(0,r.sel|0));r.quiz=Math.min(5,Math.max(0,r.quiz|0));r.scores=r.scores&&typeof r.scores==='object'?r.scores:{};delete r.tasks;r.steps={L:{...r.steps?.L},S:{...r.steps?.S}};
+const clean=o=>{const f=fresh();if(!o||typeof o!=='object'||!Array.isArray(o.items))return null;const r=Object.assign(f,o);r.role=r.role==='S'?'S':'L';r.sel=Math.min(7,Math.max(0,r.sel|0));r.quiz=Math.min(5,Math.max(0,r.quiz|0));r.scores=r.scores&&typeof r.scores==='object'?r.scores:{};delete r.tasks;r.me={name:String(r.me?.name||''),dept:String(r.me?.dept||'')};r.steps={L:{...r.steps?.L},S:{...r.steps?.S}};
  // 舊版紀錄轉成新版：3Q 換題後只沿用「能不能影響」，舊的自我檢核併入「我當時如何回應」
  const it=x=>{const{under,self,...y}=x,q=y.q&&typeof y.q==='object'?{...y.q}:{};if(q.b&&!q.n)q.n=q.b;delete q.a;delete q.b;delete q.c;if(under==='尚待確認'&&!y.conf)y.conf='尚需進一步了解';if(Array.isArray(self)&&self.length)y.reply=[`（${self.join('、')}）`,y.reply].filter(Boolean).join('');return{...y,tags:Array.isArray(y.tags)?y.tags.filter(t=>SIG.some(s=>s[0]===t)):[],q}};r.items=r.items.filter(x=>x&&x.id).map(it);r.draft=it(r.draft||{});return r};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st));saved=true}catch{saved=false}};
@@ -194,7 +197,10 @@ return`<section class="band"><div class="in"><h1>課後挑戰 #1：從真實現�
 <div class="form"><h3>步驟四：簡單確認（選做）</h3>${ch('who','我跟誰確認',['作業員','班組長'])}${ta('ask','我怎麼詢問或確認')}${ch('conf','確認結果',['是，確實困擾','偶爾發生','對方認為不是問題','尚需進一步了解'])}${ta('react','對方的反應','不寫姓名或工號')}${ta('reply','我當時如何回應','有沒有先聽完，或忍不住直接給答案')}<h3>步驟五：和學習夥伴檢核</h3>${ta('peer','夥伴用改善雷達幫我看到什麼')}</div></div>
 <div class="${st.showEx?'':'hideex'}"><h2 style="margin-top:34px">用當責四問，找到下一步</h2><div class="fill"><div><span class="lab">看：我看到什麼？</span><p class="said" id="said">${esc(o.issue)||'先填步驟一'}</p><p class="mute">取自步驟一。確認寫的是事實，不是評價。</p></div>${ta('infl','找：哪些是我可以影響的？','控制圈是我能直接改變的，影響圈是我能溝通協調的')}${ta('first','做：我可以先做什麼？','例如先觀察、先記錄、先問一個人')}${ta('next','追：下一步是什麼？','寫下什麼時候確認，以及要回覆誰')}</div>
 <h2 style="margin-top:34px">準備模組二的 3 分鐘 Better Way Story</h2><p style="margin-top:6px">下一堂課開場會在組內分享。回到現場再看一次後，補上這兩欄。</p><div class="fill">${ta('verify','我回現場驗證後，發現什麼？')}${ta('target','我現在真正想改善的是什麼？')}</div></div>
-<p class="row" style="margin-top:18px"><button class="main" id="b-copy" data-a="copyone">複製這份紀錄</button><button id="b-story" data-a="story">複製 3 分鐘分享稿</button><span class="mute">貼到訊息或文件，交給講師或和學習夥伴討論</span></p>`}</div></section>`},
+<div class="card" style="margin-top:34px;border:3px solid var(--field)"><h2>${ENDPOINT?'存檔並繳交':'存檔'}</h2><p style="margin-top:6px">還沒填完也可以先存檔，之後再回來補。</p>
+<div class="fill"><div><label for="m-name">我的姓名或代號</label><input type="text" id="m-name" data-m="name" maxlength="40" autocomplete="off" value="${esc(st.me.name)}"></div><div><label for="m-dept">部門／班別</label><input type="text" id="m-dept" data-m="dept" maxlength="60" autocomplete="off" value="${esc(st.me.dept)}"></div></div>
+<p class="row" style="margin-top:18px"><button class="main" id="b-doc" data-a="doc">下載 Word 檔</button>${canShare()?'<button id="b-share" data-a="share">分享檔案</button>':''}<button id="b-copy" data-a="copyone">複製文字</button><button id="b-story" data-a="story">複製 3 分鐘分享稿</button></p>
+${ENDPOINT?`<div style="margin-top:22px;border-top:1px solid var(--line);padding-top:18px"><h3>繳交給講師</h3><label for="m-ok" style="display:grid;grid-template-columns:28px 1fr;gap:10px;font-weight:400;margin-top:8px"><input type="checkbox" id="m-ok" style="width:24px;height:24px;margin:2px 0;accent-color:#1546c9"><span>我同意把姓名或代號、部門、這一頁的內容、3Q 結果和雷達掃描結果傳給講師，作為模組二的課程參考。內容沒有同仁姓名或公司機密。</span></label><p class="row" style="margin-top:12px"><button class="main" id="b-send" data-a="send">繳交給講師</button><span id="sent" role="status">${o.sent?`上次繳交：${esc(o.sent)}。修改後可以再繳交一次，會更新原本那一份。`:''}</span></p></div>`:`<p class="mute" style="margin-top:12px">下載後可以用 LINE 或 Email 把檔案傳給講師。</p>`}</div>`}</div></section>`},
 
 examples(){const r=st.role,x=FULL[r],q=QUIZ[st.quiz],ok=ans&&q[1].includes(ans);
 return`<section class="band"><div class="in"><h1>${r==='L'?'班組長':'主任'}的八個現場範例</h1><p style="margin-top:8px">同一件事，寫成抱怨很難改，寫成事實就看得到下一步。右上角可以切換角色。</p><p class="mute">以下情境與數字都是教學用的虛構範例，不是希世比的實際資料。</p><div style="margin-top:22px">
@@ -215,6 +221,30 @@ const text=o=>`【The Better Way Module 1 課後挑戰 #1】\n角色：${st.role
 const story=o=>'【3 分鐘 Better Way Story】\n'+[['我原來看到什麼？','issue'],['夥伴幫我看到什麼？','peer'],['我回現場驗證後發現什麼？','verify'],['我現在真正想改善的是什麼？','target']].map(([l,k],i)=>`${i+1}. ${l}\n${(o[k]||'').trim()||'（未填）'}`).join('\n');
 const brief=(o,i)=>`${i+1}. [${o.tags.join('、')}] ${o.scene||''}\n   ${o.issue||''}\n   頻率及影響：${o.freq||'（未填）'}\n   3Q：${verdict(o.q||{})[0]||'尚未篩選'}`;
 
+// 產生 Word 檔（docx 是一個 zip，這裡用不壓縮的方式打包）
+const CRC=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0});
+const crc=b=>{let c=~0;for(const x of b)c=CRC[(c^x)&255]^(c>>>8);return~c>>>0};
+const zip=files=>{const te=new TextEncoder,out=[],dir=[];let at=0;const head=(sig,b,name,extra)=>{const n=te.encode(name),h=new DataView(new ArrayBuffer(extra?46:30)),o=extra?2:0;h.setUint32(0,sig,true);if(extra)h.setUint16(4,20,true);h.setUint16(4+o,20,true);h.setUint16(6+o,0x800,true);h.setUint16(12+o,0x21,true);h.setUint32(14+o,crc(b),true);h.setUint32(18+o,b.length,true);h.setUint32(22+o,b.length,true);h.setUint16(26+o,n.length,true);if(extra)h.setUint32(42,at,true);return[new Uint8Array(h.buffer),n]};
+ for(const[name,s]of files){const b=te.encode(s),d=head(0x02014b50,b,name,1),l=head(0x04034b50,b,name);dir.push(...d);out.push(...l,b);at+=30+l[1].length+b.length}
+ const size=dir.reduce((a,x)=>a+x.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,size,true);e.setUint32(16,at,true);return new Blob([...out,...dir,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})};
+const val=(o,k)=>Array.isArray(o[k])?o[k].join('、'):(o[k]||'').trim();
+const scan=()=>SIG.map((s,i)=>st.scores[i]!=null?s[0]+RATE[st.scores[i]]:'').filter(Boolean).join('、');
+const docx=o=>{const X=s=>esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\ufffe\uffff]/g,'')),
+ run=(s,sz,b)=>String(s).split('\n').map((l,i)=>`<w:r><w:rPr><w:rFonts w:ascii="Microsoft JhengHei" w:hAnsi="Microsoft JhengHei" w:eastAsia="Microsoft JhengHei"/>${b?'<w:b/>':''}<w:sz w:val="${sz}"/></w:rPr>${i?'<w:br/>':''}<w:t xml:space="preserve">${X(l)}</w:t></w:r>`).join(''),
+ p=(s,sz=22,b,gap=80)=>`<w:p><w:pPr><w:spacing w:before="${gap}" w:after="${gap}"/></w:pPr>${run(s,sz,b)}</w:p>`,
+ cell=(w,s,b)=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${b?'<w:shd w:val="clear" w:color="auto" w:fill="E8EDFB"/>':''}</w:tcPr>${p(s,21,b,50)}</w:tc>`,
+ table=rows=>`<w:tbl><w:tblPr><w:tblW w:w="9638" w:type="dxa"/><w:tblBorders>${['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:space="0" w:color="A9B2C8"/>`).join('')}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="2900"/><w:gridCol w:w="6738"/></w:tblGrid>${rows.map(([a,b])=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(2900,a,1)}${cell(6738,b||'（未填）')}</w:tr>`).join('')}</w:tbl>`;
+ const body=p('The Better Way Module 1',22,1)+p('課後挑戰 #1：從真實現場看見改善機會',34,1)+table([['姓名或代號',st.me.name],['部門／班別',st.me.dept],['角色',st.role==='L'?'班組長':'主任'],['存檔日期',new Date().toLocaleDateString('zh-TW')],['3Q 篩選',verdict(o.q||{})[0]||'尚未篩選'],['雷達掃描',scan()||'尚未掃描']])+p('我的紀錄',28,1,200)+table(FIELDS.map(([k,l])=>[l,val(o,k)]))+(gate(o)?p('注意：可能涉及安全、品質或製程，試驗前須依公司程序核准。',21,1):'');
+ const H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+ return zip([['[Content_Types].xml',H+'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+ ['_rels/.rels',H+'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+ ['word/document.xml',H+`<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`]])};
+const fname=()=>`BetterWay課後挑戰1_${(st.me.name||'我的紀錄').replace(/[\\/:*?"<>|\s]+/g,'_')}.docx`;
+const file=o=>{const b=docx(o);return new File([b],fname(),{type:b.type})};
+const canShare=()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare?.({files:[new File(['x'],'x.docx',{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})]})}catch{return false}};
+const post=async o=>{const c=new AbortController,t=setTimeout(()=>c.abort(),30000);try{const d={sid:o.sid,name:st.me.name.trim(),dept:st.me.dept.trim(),role:st.role==='L'?'班組長':'主任',q3:verdict(o.q||{})[0]||'尚未篩選',radar:scan()};for(const[k]of FIELDS)d[k]=val(o,k).slice(0,1200);
+ const r=await fetch(ENDPOINT,{method:'POST',body:JSON.stringify(d),signal:c.signal});if(!(await r.json()).ok)throw 0}finally{clearTimeout(t)}};
+
 const page=()=>{const h=location.hash.slice(1);return V[h]?h:'radar'};
 function draw(keep=true){const f=keep&&document.activeElement?.id,p=page();$('#app').innerHTML=V[p]();document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));for(const r of['L','S'])$('#role-'+r).setAttribute('aria-pressed',st.role===r);if(f)document.getElementById(f)?.focus({preventScroll:true})}
 const go=h=>{if(page()===h){draw(false);scrollTo(0,0)}else location.hash=h};
@@ -232,6 +262,10 @@ pick(v){st.pick=v;save();go('challenge');return 1},unpick(){st.pick=null},
 edit(v){const o=st.items.find(x=>x.id===v);st.edit=v;st.draft=JSON.parse(JSON.stringify(o));save();draw(false);scrollTo(0,0);$('#d-issue').focus();return 1},
 del(v){const i=st.items.findIndex(x=>x.id===v),o=st.items[i],p=st.pick;st.items.splice(i,1);if(p===v)st.pick=null;if(st.edit===v)A.clear();toast('已刪除一則紀錄',()=>{st.items.splice(i,0,o);st.pick=p;save();draw()})},
 cone(v,b){const o=cur(),k=b.dataset.k;o[k]=o[k]===v?'':v},cmulti(v,b){const o=cur(),k=b.dataset.k,a=o[k]=o[k]||[];a.includes(v)?a.splice(a.indexOf(v),1):a.push(v)},
+doc(){const u=URL.createObjectURL(file(cur())),a=document.createElement('a');a.href=u;a.download=fname();document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast('已產生 Word 檔，請到下載項目查看');return 1},
+share(){navigator.share({files:[file(cur())]}).catch(e=>{if(e.name!=='AbortError')toast('無法分享，請改按「下載 Word 檔」')});return 1},
+send(v,b){const o=cur(),say=m=>{const s=$('#sent');if(s)s.textContent=m};if(!val(o,'issue')){toast('請先填步驟一：我看到的不順');$('#c-issue').focus();return 1}if(!st.me.name.trim()){toast('請先填姓名或代號');$('#m-name').focus();return 1}if(!$('#m-ok').checked){toast('請先勾選同意');$('#m-ok').focus();return 1}
+ if(!o.sid){o.sid=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');save()}b.disabled=true;say('傳送中…');post(o).then(()=>{o.sent=new Date().toLocaleString('zh-TW',{dateStyle:'medium',timeStyle:'short'});save();say(`已繳交：${o.sent}。修改後可以再繳交一次，會更新原本那一份。`)},()=>say('沒有收到繳交成功的確認。請檢查網路後再按一次，或先下載 Word 檔傳給講師。')).finally(()=>b.disabled=false);return 1},
 toggleex(){st.showEx=!st.showEx},copyone(){copy(text(cur()));return 1},story(){copy(story(cur()));return 1},copyall(){copy('【Better Way 改善機會清單】\n'+st.items.map(brief).join('\n'));return 1},
 quiz(v){ans=v},nq(){st.quiz=(st.quiz+1)%QUIZ.length;ans=null},
 ask(v){const a=ASK[v],ic=['<circle cx="32" cy="32" r="24"/>','<path d="M12 12L52 52M52 12L12 52"/>'];dlg(`<p class="huge">${a[0]}</p><div class="ab">${[1,2].map(i=>`<button data-a="chosen">${a[1]==='A'?'':`<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" aria-hidden="true">${ic[i-1]}</svg>`}${a[i]}</button>`).join('')}</div><p class="row" style="margin-top:16px;justify-content:space-between"><span class="mute">選完再請對方指給你看，確認理解一致</span><button data-a="close">關閉</button></p>`);return 1},
@@ -243,13 +277,14 @@ reset(){dlg(`<h2>清空這台裝置上的紀錄？</h2><p style="margin:10px 0 1
 doreset(){const old=st;st=fresh();$('#dlg').close();toast('已清空',()=>{st=old;save();draw()})}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;if(!A[b.dataset.a](b.dataset.v,b)){save();draw();if(!saved)toast('這個瀏覽器無法儲存，離開前請先複製紀錄')}});
 document.addEventListener('keydown',e=>{const w=e.target.closest?.('.w');if(w&&(e.key==='Enter'||e.key===' ')){e.preventDefault();A.sel(w.dataset.v);save();draw()}});
-document.addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;if(d.d){st.draft[d.d]=v;$('#w-blame').textContent=blame(st.draft.issue);$('#w-risk').textContent=risk((st.draft.scene||'')+(st.draft.issue||''))}else if(d.c){const o=cur();o[d.c]=v;$('#done').innerHTML=done(o);$('#cw').textContent=gate(o);if(d.c==='issue')$('#said').textContent=v||'先填步驟一'}else if(d.t!=null){st.steps[st.role][d.t]=e.target.checked;$('#tn').textContent=Object.values(st.steps[st.role]).filter(Boolean).length+' / 5'}else return;save()});
+document.addEventListener('input',e=>{const d=e.target.dataset,v=e.target.value;if(d.d){st.draft[d.d]=v;$('#w-blame').textContent=blame(st.draft.issue);$('#w-risk').textContent=risk((st.draft.scene||'')+(st.draft.issue||''))}else if(d.c){const o=cur();o[d.c]=v;$('#done').innerHTML=done(o);$('#cw').textContent=gate(o);if(d.c==='issue')$('#said').textContent=v||'先填步驟一'}else if(d.m){st.me[d.m]=v}else if(d.t!=null){st.steps[st.role][d.t]=e.target.checked;$('#tn').textContent=Object.values(st.steps[st.role]).filter(Boolean).length+' / 5'}else return;save()});
 document.addEventListener('submit',e=>{e.preventDefault();const d=st.draft;if(!(d.issue||'').trim()){toast('請先寫下看到的不順');$('#d-issue').focus();return}if(!d.tags.length){toast('請選一個雷達訊號');return}
 if(st.edit){const i=st.items.findIndex(x=>x.id===st.edit);if(i>=0)st.items[i]={...st.items[i],scene:d.scene,issue:d.issue,freq:d.freq,tags:d.tags};toast('已儲存修改')}else{st.items.unshift({...d,id:nowId(),q:{},who:''});toast('已加入，接著用 3Q 看適不適合')}
 st.draft={tags:[]};st.edit=null;save();draw(false);if(innerWidth<861)$('.item').scrollIntoView({block:'start'})});
 addEventListener('hashchange',()=>{ans=null;draw(false);scrollTo(0,0)});
 const boot=d=>{let o=null;try{o=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}st=o||clean(d)||fresh();draw(false)};
 boot();
+if(/\bLine\//i.test(navigator.userAgent)){$('#inline').hidden=false;const x=()=>$('#ext').href=location.origin+location.pathname+'?openExternalBrowser=1'+location.hash;x();addEventListener('hashchange',x)}
 window.claude?.hot?.snapshot?.(()=>st);window.claude?.hot?.ready?.(d=>{if(d?.items)boot(d)});
 }
 </script>
